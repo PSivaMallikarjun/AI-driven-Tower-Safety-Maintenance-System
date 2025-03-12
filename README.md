@@ -32,53 +32,53 @@ Tower structures require constant monitoring, maintenance, and safety checks. Th
  Streamlit UI for Monitoring & Report Generation
  Google Cloud Vertex AI Deployment
  
-AI-driven-Tower-Safety-Maintenance-System
-├── data/                  # Stores raw & processed datasets
-│   ├── tower_safety_data.csv
-│   ├── sample_images/
-│   ├── sensor_logs/
-│
-├── models/                # Stores trained AI models
-│   ├── tower_safety_model.h5
-│   ├── anomaly_detection.pkl
-│
-├──  api/                   # AI model REST API using FastAPI
-│   ├── main.py               # FastAPI backend
-│   ├── requirements.txt      # Dependencies
-│   ├── Dockerfile            # API containerization
-│
-├──  ui/                    # Streamlit dashboard for real-time monitoring
-│   ├── app.py                # UI implementation
-│   ├── assets/               # UI images/logos
-│
-├── notebooks/             # Google Colab Jupyter Notebooks
-│   ├── model_training.ipynb
-│   ├── data_preprocessing.ipynb
-│
-├── deployment/            # Google Cloud Deployment Scripts
-│   ├── vertex_ai_deploy.py
-│   ├── terraform_scripts/
-│
-├── tests/                 # Unit & API tests
-│   ├── test_api.py
-│   ├── test_model.py
-│
-├── .gitignore             # Ignore unnecessary files (e.g., large datasets)
-├── README.md              # Project overview & setup instructions
-├── LICENSE                # Open-source license
+# AI-driven-Tower-Safety-Maintenance-System
+# data/                  # Stores raw & processed datasets
+# tower_safety_data.csv
+# sample_images/
+# sensor_logs/
+
+# models/                # Stores trained AI models
+# tower_safety_model.h5
+# anomaly_detection.pkl
+
+# api/                   # AI model REST API using FastAPI
+# main.py               # FastAPI backend
+# requirements.txt      # Dependencies
+# Dockerfile            # API containerization
+
+# ui/                    # Streamlit dashboard for real-time monitoring
+# app.py                # UI implementation
+# assets/               # UI images/logos
+
+# notebooks/             # Google Colab Jupyter Notebooks
+# model_training.ipynb
+# data_preprocessing.ipynb
+ 
+# deployment/            # Google Cloud Deployment Scripts
+# vertex_ai_deploy.py
+# terraform_scripts/
+
+# tests/                 # Unit & API tests
+# test_api.py
+# test_model.py
+
+# .gitignore             # Ignore unnecessary files (e.g., large datasets)
+# README.md              # Project overview & setup instructions
+# LICENSE                # Open-source license MIT at Present
 
  # Project Structure
-  AI-Tower-Safety-Agent
-  data/                  # Datasets & sensor logs
-  models/                # AI models (TensorFlow, Scikit-learn)
-  api/                   # AI Model API (FastAPI)
-  ui/                    # Streamlit or Gradio Dashboard
-  notebooks/             # Google Colab Model Training
-  deployment/            # Google Cloud Deployment Scripts
-  tests/                 # Unit & Integration Tests
-  .gitignore             # Ignore unnecessary files
-  README.md              # Documentation
-  LICENSE                # Open-source license
+  # AI-driven-Tower-Safety-Maintenance-System
+#  data/                  # Datasets & sensor logs
+#  models/                # AI models (TensorFlow, Scikit-learn)
+#  api/                   # AI Model API (FastAPI)
+#  ui/                    # Streamlit or Gradio Dashboard
+#  notebooks/             # Google Colab Model Training
+#  deployment/            # Google Cloud Deployment Scripts
+#  tests/                 # Unit & Integration Tests
+#  .gitignore             # Ignore unnecessary files
+#  README.md              # Documentation
+#  LICENSE                # Open-source license
 
  # Setup Instructions
  # Clone the Repository

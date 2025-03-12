@@ -19,6 +19,7 @@ Tower structures require constant monitoring, maintenance, and safety checks. Th
  Autonomously detect structural damage (e.g., cracks, corrosion)
  Predict failures before they happen
  Enhance safety by reducing manual inspections
+ Network routing and server and hardware configuration resolution at agentic ai approachs
  Optimize maintenance costs using AI-driven insights
 
  # Built using: Python, TensorFlow, FastAPI, Google Cloud (Vertex AI, IoT Core), Streamlit or Gradio, Power BI

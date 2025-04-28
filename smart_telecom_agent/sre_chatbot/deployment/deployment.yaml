@@ -1,0 +1,74 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sre-chatbot-deployment
+  namespace: default #  Consider using a dedicated namespace
+spec:
+  replicas: 3 #  Start with a reasonable number, scale as needed
+  selector:
+    matchLabels:
+      app: sre-chatbot
+  template:
+    metadata:
+      labels:
+        app: sre-chatbot
+    spec:
+      containers:
+        - name: sre-chatbot-container
+          image: gcr.io/your-gcp-project-id/sre-chatbot:latest #  Replace with your container image
+          ports:
+            - containerPort: 8080 #  FastAPI default
+          env:
+            - name: GCP_PROJECT
+              value: "your-gcp-project-id" #  Replace
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: "/app/service_account.json" # Path in container
+            - name: GOOGLE_API_KEY # For Gemini
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-api-key #  Use a Kubernetes secret
+                  key: key
+          volumeMounts:
+            - name: gcp-sa
+              mountPath: "/app"
+          resources:
+             requests:
+                memory: "512Mi"
+                cpu: "250m"
+             limits:
+                memory: "1Gi"
+                cpu: "1"
+      volumes:
+        - name: gcp-sa
+          secret:
+            secretName: gcp-service-account #  Kubernetes secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sre-chatbot-service
+  namespace: default
+spec:
+  selector:
+    app: sre-chatbot
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer #  Use LoadBalancer for external access
+---
+#  Separate Ingress resource for routing (optional, but recommended for production)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sre-chatbot-ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: "gce" #  Use Google Cloud Ingress
+spec:
+  defaultBackend:
+    service:
+      name: sre-chatbot-service
+      port:
+        number: 80

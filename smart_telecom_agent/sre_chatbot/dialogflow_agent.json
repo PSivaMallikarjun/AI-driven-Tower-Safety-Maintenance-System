@@ -1,0 +1,129 @@
+{
+  "description": "Dialogflow agent for SRE chatbot",
+  "language": "en",
+  "webhook": {
+    "enabled": true,
+    "url": "https://your-fulfillment-service.com/webhook"
+  },
+  "intents": [
+    {
+      "name": "Default Welcome Intent",
+      "trainingPhrases": [
+        "Hi",
+        "Hello",
+        "Good morning",
+        "Good afternoon",
+        "Hey"
+      ],
+      "responses": [
+        {
+          "text": [
+            "Hello! How can I help you today?",
+            "Hi there! What can I do for you?",
+            "Greetings! How may I assist you?"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get Network Status",
+      "trainingPhrases": [
+        "What is the network status?",
+        "How is the network performing?",
+        "Check network health",
+        "Show me the network status"
+      ],
+      "responses": [
+        {
+          "text": [
+            "I'm checking the network status. Please wait a moment."
+          ]
+        }
+      ],
+      "fulfillment": {
+        "enabled": true
+      }
+    },
+    {
+      "name": "Get Latency",
+      "trainingPhrases": [
+        "What is the latency?",
+        "Check the latency",
+        "Show me the latency",
+        "What's the average latency?"
+      ],
+      "responses": [
+        {
+          "text": [
+            "I'm retrieving the latency information."
+          ]
+        }
+      ],
+      "fulfillment": {
+        "enabled": true
+      }
+    },
+    {
+      "name": "Get Throughput",
+      "trainingPhrases": [
+        "What is the throughput?",
+        "Check the throughput",
+        "Show me the throughput",
+        "What's the network throughput?"
+      ],
+      "responses": [
+        {
+          "text": [
+            "I'm getting the throughput data."
+          ]
+        }
+      ],
+      "fulfillment": {
+        "enabled": true
+      }
+    },
+    {
+      "name": "Troubleshoot Issue",
+      "trainingPhrases": [
+        "I'm having network problems",
+        "The network is down",
+        "I'm experiencing connectivity issues",
+        "Troubleshoot network issue"
+      ],
+      "parameters": [
+        {
+          "name": "issue",
+          "entity": "@sys.any",
+          "prompt": "What issue are you experiencing?"
+        }
+      ],
+      "responses": [
+        {
+          "text": [
+            "I can help you with that. What issue are you experiencing with the network?"
+          ]
+        },
+        {
+          "text": [
+            "Okay, I'm looking into the issue with $issue."
+          ]
+        }
+      ],
+      "fulfillment": {
+        "enabled": true
+      }
+    },
+    {
+      "name": "Default Fallback Intent",
+      "responses": [
+        {
+          "text": [
+            "I'm sorry, I didn't understand that. Can you please rephrase your question?",
+            "Could you please clarify what you're asking?",
+            "I'm having trouble understanding.  Can you say that again?"
+          ]
+        }
+      ]
+    }
+  ]
+}

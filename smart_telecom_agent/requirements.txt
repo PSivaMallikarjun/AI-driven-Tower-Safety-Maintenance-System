@@ -1,0 +1,9 @@
+functions-framework
+google-cloud-storage
+google-cloud-aiplatform
+google-cloud-logging
+SpeechRecognition
+streamlit
+requests
+dialogflow_v2
+PyYAML
